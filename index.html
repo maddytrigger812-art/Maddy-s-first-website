@@ -41,7 +41,58 @@ function renderLessons(){document.getElementById("lessonList").innerHTML=lessons
 function selectLesson(i){lesson=i;renderLessons();}
 function escapeHtml(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");}
 function resetCode(){document.getElementById("code").value=lessons[lang][lesson][2];document.getElementById("output").textContent="Example restored.";}
-async function runCode(){let code=document.getElementById("code").value,out=document.getElementById("output");out.textContent="Running…";let isPy=lang==="Python";try{let r=await fetch("https://emkc.org/api/v2/piston/execute",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({language:isPy?"python":"java",version:isPy?"3.10.0":"15.0.2",files:[{name:isPy?"main.py":"Main.java",content:code}]})});if(!r.ok)throw Error("Runner returned "+r.status);let d=await r.json();out.textContent=(d.run?.output||d.run?.stderr||d.compile?.stderr||"Finished with no output.").trim();}catch(e){out.textContent="Could not reach the online code runner. Check your internet connection. The public runner may be temporarily unavailable. Do not enter passwords or private information in code."}}
+async function runCode(){
+  const editor=document.getElementById("code"),out=document.getElementById("output");
+  let code=editor.value;
+  const isPy=lang==="Python";
+  const button=document.querySelector('#lessonBody button[onclick="runCode()"]');
+  if(!code.trim()){out.textContent="Please enter some code first.";return;}
+  out.textContent="Submitting code to the online compiler…";
+  if(button){button.disabled=true;button.textContent="Running…";}
+  try{
+    // Java lesson snippets without a class/main method are placed inside a runnable Main class.
+    if(!isPy && !/\bstatic\s+void\s+main\s*\(/.test(code) && !/\bclass\s+\w+/.test(code)){
+      code="public class Main {\n  public static void main(String[] args) {\n"+code.split("\n").map(line=>"    "+line).join("\n")+"\n  }\n}";
+    }
+    const base="https://compiler.techiedelight.com";
+    const payload={source_code:code,language_id:isPy?71:62,stdin:""};
+    let response=await fetch(base+"/submissions/?base64_encoded=false&wait=true",{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+    });
+    let data;
+    if(response.status===400){
+      const err=await response.clone().json().catch(()=>({}));
+      if(String(err.error||err.message||"").toLowerCase().includes("wait")){
+        response=await fetch(base+"/submissions/?base64_encoded=false&wait=false",{
+          method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+        });
+      }
+    }
+    if(!response.ok){
+      const detail=await response.text().catch(()=>"");
+      throw new Error("Compiler service returned HTTP "+response.status+(detail?": "+detail.slice(0,220):""));
+    }
+    data=await response.json();
+    if(data.token){
+      out.textContent="Code accepted. Waiting for the result…";
+      const token=data.token,fields="stdout,stderr,compile_output,message,status";
+      for(let attempt=0;attempt<18;attempt++){
+        await new Promise(resolve=>setTimeout(resolve,1000));
+        const poll=await fetch(base+"/submissions/"+encodeURIComponent(token)+"?base64_encoded=false&fields="+fields);
+        if(!poll.ok)throw new Error("Could not retrieve the execution result (HTTP "+poll.status+").");
+        data=await poll.json();
+        if(data.status && ![1,2].includes(data.status.id))break;
+      }
+      if(data.status && [1,2].includes(data.status.id))throw new Error("The compiler is taking too long. Please try again.");
+    }
+    const parts=[data.stdout,data.compile_output,data.stderr,data.message].filter(v=>typeof v==="string"&&v.trim());
+    out.textContent=parts.join("\n").trim() || (data.status?.description ? "Execution status: "+data.status.description+" (no output was printed)." : "Program finished successfully but did not print any output.");
+  }catch(error){
+    out.textContent="Unable to run this code right now. "+(error.message||"Please check your internet connection and try again.")+"\n\nThe online compiler is an external service and may occasionally be unavailable. Do not enter passwords or private information in code.";
+  }finally{
+    if(button){button.disabled=false;button.textContent="▶ Run code";}
+  }
+}
 function copyCode(){navigator.clipboard?.writeText(document.getElementById("code").value).then(()=>document.getElementById("output").textContent="Code copied.").catch(()=>{});}
 function markDone(){state.done[lang+"-"+lesson]=true;save();renderLessons();renderHome();}
 function renderHome(){let n=Object.keys(state.done).filter(k=>state.done[k]).length;document.getElementById("doneStat").textContent=n;document.getElementById("pointStat").textContent=state.points;document.getElementById("minuteStat").textContent=state.minutes+" min";}
