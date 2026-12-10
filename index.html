@@ -54,20 +54,12 @@ async function runCode(){
     if(!isPy && !/\bstatic\s+void\s+main\s*\(/.test(code) && !/\bclass\s+\w+/.test(code)){
       code="public class Main {\n  public static void main(String[] args) {\n"+code.split("\n").map(line=>"    "+line).join("\n")+"\n  }\n}";
     }
-    const base="https://compiler.techiedelight.com";
+    const base="https://ce.judge0.com";
     const payload={source_code:code,language_id:isPy?71:62,stdin:""};
-    let response=await fetch(base+"/submissions/?base64_encoded=false&wait=true",{
+    let response=await fetch(base+"/submissions/?base64_encoded=false&wait=false",{
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
     });
     let data;
-    if(response.status===400){
-      const err=await response.clone().json().catch(()=>({}));
-      if(String(err.error||err.message||"").toLowerCase().includes("wait")){
-        response=await fetch(base+"/submissions/?base64_encoded=false&wait=false",{
-          method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
-        });
-      }
-    }
     if(!response.ok){
       const detail=await response.text().catch(()=>"");
       throw new Error("Compiler service returned HTTP "+response.status+(detail?": "+detail.slice(0,220):""));
