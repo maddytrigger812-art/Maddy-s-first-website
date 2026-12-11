@@ -2,6 +2,91 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Coding | Learn by Doing</title>
 <style>
 :root{--bg:#f4f5fb;--card:#fff;--ink:#202744;--muted:#707a96;--accent:#6557df;--line:#e7e9f2;--green:#15966d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,Arial}header{background:#211d4e;color:white;padding:24px max(5%,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#d8d5ff}.wrap{max-width:1100px;margin:auto;padding:22px 16px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav button,.btn{border:0;border-radius:10px;padding:10px 15px;background:#e8e6ff;color:#3f35a5;font-weight:650;cursor:pointer}.nav button.active,.btn.primary{background:var(--accent);color:white}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:15px;box-shadow:0 5px 20px #25264a0a}.muted,small{color:var(--muted)}.pill{display:inline-block;background:#efedff;color:#5548c9;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}.course{display:flex;justify-content:space-between;align-items:center;gap:12px}.course h3{margin:5px 0}.bar{height:8px;background:#ececf5;border-radius:10px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--green)}select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px system-ui}textarea{min-height:170px;background:#171a2c;color:#e6e8ff;font:14px ui-monospace,monospace;margin:10px 0}.output{background:#171a2c;color:#b9f5d8;padding:14px;border-radius:10px;min-height:55px;white-space:pre-wrap}.lesson-list{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.lesson-list button{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:9px;cursor:pointer}.lesson-list button.active{background:#eceaff;border-color:var(--accent)}.option{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer}.option:focus,.option:hover{border-color:var(--accent)}.feedback{padding:12px;border-radius:10px;margin-top:10px;background:#effaf5}.stat{font-size:28px;font-weight:800}.chart{height:130px;display:flex;align-items:end;gap:10px;padding-top:15px}.col{flex:1;text-align:center;font-size:12px;color:var(--muted)}.col i{display:block;background:#7568e8;border-radius:7px 7px 0 0;min-height:3px;margin-bottom:7px}footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}@media(max-width:600px){header{padding:20px}.wrap{padding:16px 12px}}
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#f4f6ff;--card:#ffffff;--ink:#17213c;--muted:#66728f;
+ --accent:#635bdb;--line:#e5e9f5;--green:#0e9f83;
+ --shadow:0 18px 55px rgba(36,45,91,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--ink);
+ background:radial-gradient(ellipse at 8% 5%,rgba(117,103,238,.13),transparent 34%),
+ radial-gradient(ellipse at 95% 28%,rgba(33,190,177,.10),transparent 32%),var(--bg);
+ font-family:'DM Sans',sans-serif;line-height:1.65;letter-spacing:.05px;
+}
+h1,h2,h3,h4,.stat{font-family:'Outfit','DM Sans',sans-serif;letter-spacing:-.45px}
+header{
+ position:relative;overflow:hidden;color:#fff;padding:38px max(5%,calc((100% - 1160px)/2));
+ display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+ background:linear-gradient(118deg,#171d43 0%,#37317f 54%,#655bdb 100%);
+ box-shadow:0 12px 35px rgba(35,34,92,.22);
+}
+header:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:7%;top:-220px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
+header h1{margin:0;font-size:clamp(29px,4vw,40px);font-weight:800;letter-spacing:-1.2px}
+header p{margin:7px 0 0;color:#e1e3ff;font-size:15px}
+header .pill{background:#ffffff19;color:#fff;border:1px solid #ffffff35;padding:9px 14px;letter-spacing:1px}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 44px}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 24px;padding:8px;background:#ffffffbd;border:1px solid #e7e9f5;border-radius:18px;box-shadow:0 7px 25px #242d5b0a;backdrop-filter:blur(12px)}
+.nav button,.btn{border:0;border-radius:12px;padding:12px 18px;background:#eeefff;color:#433c9b;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.nav button{background:transparent;color:#66708d;padding:11px 20px}
+.nav button.active{background:#252c5b;color:#fff;box-shadow:0 6px 16px #252c5b30}
+.nav button:hover,.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(120deg,#665be4,#8274f2);color:white;box-shadow:0 8px 18px #665be43a}
+.btn:not(.primary):hover{background:#e3e3ff}
+.page.active{display:block;animation:pageIn .32s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.card{
+ background:rgba(255,255,255,.94);border:1px solid #e6e9f5;border-radius:22px;
+ padding:25px;margin-bottom:18px;box-shadow:var(--shadow);backdrop-filter:blur(8px)
+}
+#home>.card:first-child{padding:clamp(28px,5vw,52px);background:linear-gradient(120deg,#fff 0%,#f1f0ff 100%);position:relative;overflow:hidden}
+#home>.card:first-child:after{content:"</>";position:absolute;right:5%;top:10%;font:800 clamp(50px,10vw,100px) 'Outfit';color:#665be40d;transform:rotate(-12deg);pointer-events:none}
+#home>.card:first-child h2{font-size:clamp(28px,4vw,39px);line-height:1.15;margin:17px 0 10px;max-width:600px}
+#home>.card:first-child p{max-width:620px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.grid .card{margin-bottom:0}
+.stat{font-size:34px;font-weight:800;color:#5148c5}
+small,.muted{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;background:#efefff;color:#5148c5;padding:6px 11px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.65px}
+.course{transition:transform .2s,box-shadow .2s;border-radius:18px}
+.course:hover{transform:translateY(-4px);box-shadow:0 16px 35px #252d5c14}
+.course h3{font-size:20px}
+select,input[type=search]{width:100%;border:1px solid #dfe3f1;border-radius:13px;padding:13px 15px;background:#fff;color:var(--ink);font:500 15px 'DM Sans',sans-serif;outline:none}
+select:focus,input:focus,textarea:focus{border-color:#7770e9;box-shadow:0 0 0 4px #7568e81a}
+textarea{width:100%;min-height:180px;background:#171b32;color:#e7eaff;border:1px solid #292f50;border-radius:15px;padding:17px;font:14px/1.7 'SFMono-Regular',Consolas,monospace;margin:12px 0;resize:vertical}
+.output{background:#171b32;color:#aaf0d4;padding:18px;border-radius:15px;min-height:65px;white-space:pre-wrap;border:1px solid #292f50;font:14px/1.7 'SFMono-Regular',Consolas,monospace}
+.lesson-list{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.lesson-list button{border:1px solid #e2e5f2;background:#fff;color:#4c5675;padding:10px 14px;border-radius:12px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;transition:.18s}
+.lesson-list button:hover{border-color:#aaa4f3;background:#f7f6ff}
+.lesson-list button.active{background:#eeedff;border-color:#746be6;color:#443ca5}
+.option{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);padding:14px 16px;border-radius:13px;margin:9px 0;cursor:pointer;font:500 14px 'DM Sans',sans-serif}
+.option:focus,.option:hover{border-color:var(--accent);background:#f8f7ff}
+.feedback{padding:14px;border-radius:13px;margin-top:12px;background:#eaf9f3;color:#17664f}
+.bar{height:9px;background:#eceefa;border-radius:20px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#675ce5,#21b99d);border-radius:20px}
+.chart{height:145px;display:flex;align-items:end;gap:12px;padding:18px 8px 0}
+.col{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.col i{display:block;background:linear-gradient(180deg,#887cf4,#5c55d5);border-radius:8px 8px 3px 3px;min-height:3px;margin-bottom:8px}
+footer{max-width:1160px;margin:auto;text-align:center;color:#77819d;padding:26px 16px 38px;font-size:13px}
+h2{font-size:26px;line-height:1.25;margin:4px 0 10px}
+h3{font-size:19px}
+article h2{margin-top:14px}
+article p{line-height:1.8}
+button:focus-visible{outline:3px solid #8f87f4;outline-offset:3px}
+@media(max-width:650px){
+ header{padding:27px 20px}
+ .wrap{padding:18px 13px 34px}
+ .card{padding:19px;border-radius:18px}
+ .nav{gap:5px;padding:6px;border-radius:15px}
+ .nav button{flex:1;padding:10px 8px;font-size:13px}
+ #home>.card:first-child{padding:27px 21px}
+ .course{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style></head><body>
 <header><div><h1>🎓 Student Coding</h1><p>Learn computer science from beginner to advanced — no account needed.</p></div><span class="pill">LEARN • PRACTISE • GROW</span></header>
 <main class="wrap"><nav class="nav"><button class="active" data-page="home">Home</button><button data-page="learn">Lessons</button><button data-page="quiz">Quiz</button><button data-page="progress">My Progress</button></nav>
