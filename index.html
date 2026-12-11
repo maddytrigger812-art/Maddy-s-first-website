@@ -28,6 +28,18 @@ Python:[
 ["Functions","A function is a reusable group of instructions. Use def to create one, then call it by its name.","def greet(name):\n    print(\"Hello,\", name)\n\ngreet(\"Maya\")","The name inside the brackets is a parameter. The value passed when calling is an argument."]
 ]};
 
+
+lessons.Java.push(
+["Intermediate • Object-oriented programming","OOP organises code using classes and objects. Encapsulation keeps data and methods together; inheritance and polymorphism support reuse.","class Student {\n  String name;\n  Student(String n){ name=n; }\n  void greet(){ System.out.println(name); }\n}\n// Create: new Student(\"Maya\")","Study constructors, access modifiers, inheritance and interfaces."],
+["Intermediate • Exceptions and collections","Exceptions represent errors that can be handled. Collections such as ArrayList store groups of objects.","try { int n=Integer.parseInt(\"42\"); }\ncatch(NumberFormatException e){ System.out.println(\"Invalid number\"); }","Learn List, Set, Map and exception handling."],
+["Advanced • Generics, streams and threads","Generics add compile-time type safety. Streams process data declaratively; threads allow concurrent tasks.","List<Integer> scores = Arrays.asList(70, 85, 90);\nscores.stream().filter(x -> x >= 80).forEach(System.out::println);","Study concurrency, synchronisation, generics and stream operations."]
+);
+lessons.Python.push(
+["Intermediate • Collections and exceptions","Lists, tuples, sets and dictionaries organise data. try/except handles expected errors safely.","scores=[70,85,90]\ntry:\n    print(scores[1])\nexcept IndexError:\n    print(\"Missing score\")","Choose collections based on lookup, ordering and uniqueness needs."],
+["Intermediate • Files and modules","Files preserve data after a program ends. Modules let you organise reusable Python code.","with open(\"notes.txt\",\"w\") as file:\n    file.write(\"Keep learning!\")","The with statement closes the file automatically."],
+["Advanced • OOP, generators and decorators","Classes model objects. Generators yield values one at a time; decorators wrap a function to add behaviour.","def count_up_to(limit):\n    for n in range(limit):\n        yield n\n\nprint(list(count_up_to(3)))","Study inheritance, iterators, decorators and async programming."]
+);
+
 const extraCourses = {
 "C":[
 ["Beginner • Program structure","A C program starts in main(). Header files provide library declarations.","#include <stdio.h>\nint main(void) {\n printf(\"Hello, C!\\n\");\n return 0;\n}","Compile the source file, then run its executable."],
