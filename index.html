@@ -87,11 +87,41 @@ button:focus-visible{outline:3px solid #8f87f4;outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+
+/* Tutorial workspace inspired by clear, chapter-based learning portals */
+.learn-layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:18px;align-items:start}
+.topic-sidebar{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);position:sticky;top:12px;max-height:calc(100vh - 28px);overflow-y:auto}
+.sidebar-head{padding:17px 18px;background:linear-gradient(120deg,#242b58,#5148b8);color:#fff}
+.sidebar-head strong{display:block;font:700 15px 'Outfit';letter-spacing:1px}
+.sidebar-head small{color:#d9dcff}
+.topic-group{border-bottom:1px solid var(--line)}
+.topic-group summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:750;color:#3d4666;background:#f7f8fd}
+.topic-group summary::-webkit-details-marker{display:none}
+.topic-group summary:after{content:'＋';float:right;color:#7770d8}
+.topic-group[open] summary:after{content:'−'}
+.topic-items{padding:5px 8px 10px;border-left:3px solid #e7e5ff;margin-left:12px}
+.topic-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 11px;border-radius:9px;color:#4e5874;font:500 13px/1.45 'DM Sans';cursor:pointer}
+.topic-item:hover{background:#f3f2ff;color:#4038a0}
+.topic-item.active{background:#eae9ff;color:#3d359f;font-weight:750;border-left:3px solid var(--accent)}
+.lesson-main{min-width:0}
+.lesson-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lesson-nav{display:flex;gap:8px;flex-wrap:wrap}
+.lesson-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 7px 24px #252d5c08}
+.lesson-section h3{margin:0 0 9px;color:#333b70}
+.lesson-section p{margin:8px 0;line-height:1.85}
+.concept-callout{border-left:4px solid #6c63df;background:#f5f4ff;padding:14px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.learning-steps{padding-left:22px}
+.learning-steps li{padding:5px 0;line-height:1.75}
+.lesson-visual{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#f1f0ff,#eafaf6);padding:16px;border-radius:14px;margin:12px 0}
+.lesson-visual .visual-icon{font-size:35px;flex:none}
+.lesson-visual p{margin:0}
+.lesson-footer-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:850px){.learn-layout{grid-template-columns:1fr}.topic-sidebar{position:static;max-height:390px}.topic-sidebar .sidebar-head{position:sticky;top:0;z-index:1}.lesson-section{padding:16px}}
 </style></head><body>
 <header><div><h1>🎓 Student Coding</h1><p>Learn computer science from beginner to advanced — no account needed.</p></div><span class="pill">LEARN • PRACTISE • GROW</span></header>
 <main class="wrap"><nav class="nav"><button class="active" data-page="home">Home</button><button data-page="learn">Lessons</button><button data-page="quiz">Quiz</button><button data-page="progress">My Progress</button></nav>
 <section id="home" class="page active"><div class="card"><span class="pill">WELCOME, LEARNER</span><h2>Start your coding journey</h2><p class="muted">Choose a subject, follow beginner-to-advanced lessons, study simple explanations and practise step by step.</p><button class="btn primary" onclick="show('learn')">Start learning →</button></div><div class="grid"><div class="card"><div class="stat" id="doneStat">0</div><small>Lessons completed</small></div><div class="card"><div class="stat" id="pointStat">0</div><small>Quiz points</small></div><div class="card"><div class="stat" id="minuteStat">0 min</div><small>Study time on this device</small></div></div><div class="grid"><div class="card course"><div><span class="pill">JAVA</span><h3>Java basics</h3><small>6 beginner lessons</small></div><button class="btn" onclick="openLang('Java')">Learn</button></div><div class="card course"><div><span class="pill">PYTHON</span><h3>Python basics</h3><small>6 beginner lessons</small></div><button class="btn" onclick="openLang('Python')">Learn</button></div></div></section>
-<section id="learn" class="page"><div class="card"><h2>Concept lessons</h2><p class="muted">Choose any subject and study topics in order: Beginner → Intermediate → Advanced. Run is available for Java and Python examples.</p><label for="language"><b>Choose a subject</b></label><select id="language" onchange="setLang(this.value)"></select><input id="courseSearch" type="search" placeholder="Search subjects or topics..." aria-label="Search subjects or topics" oninput="renderLessons()" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:10px"><div class="lesson-list" id="lessonList"></div><article id="lessonBody"></article></div></section>
+<section id="learn" class="page"><div class="card"><h2>Concept lessons</h2><p class="muted">Choose any subject and study topics in order: Beginner → Intermediate → Advanced. Run is available for Java and Python examples.</p><label for="language"><b>Choose a subject</b></label><select id="language" onchange="setLang(this.value)"></select><input id="courseSearch" type="search" placeholder="Search subjects or topics..." aria-label="Search subjects or topics" oninput="renderLessons()" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:10px"><div class="learn-layout"><aside class="topic-sidebar" id="topicSidebar" aria-label="Course topics"></aside><article class="lesson-main" id="lessonBody"></article></div></div></section>
 <section id="quiz" class="page"><div class="card"><h2>Quick coding quiz</h2><p class="muted">Choose a language and answer four questions. Each correct answer earns 10 points.</p><select id="quizLang" onchange="startQuiz()"><option>Java</option><option>Python</option></select><div id="quizBox"></div></div></section>
 <section id="progress" class="page"><div class="card"><h2>Your learning progress</h2><p class="muted">Progress is saved only in this browser on this device.</p><div id="progressCourses"></div></div><div class="card"><h3>Study activity — last 7 days</h3><div class="chart" id="chart"></div><small>Approximate minutes while this page is open.</small></div><div class="card"><button class="btn" onclick="resetData()">Reset my progress</button></div></section></main><footer>Student Coding • Keep practising a little every day.</footer>
 <script>
@@ -217,7 +247,33 @@ function show(id){document.querySelectorAll(".page").forEach(x=>x.classList.togg
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));
 function openLang(l){lang=l;document.getElementById("language").value=l;lesson=0;renderLessons();show("learn");}
 function setLang(l){lang=l;lesson=0;renderLessons();}
-function renderLessons(){const search=(document.getElementById("courseSearch")?.value||"").toLowerCase();const names=Object.keys(lessons);const sel=document.getElementById("language");if(sel.options.length!==names.length)sel.innerHTML=names.map(n=>'<option value="'+n+'">'+n+'</option>').join("");if(!lessons[lang])lang="Java";sel.value=lang;const filtered=lessons[lang].map((x,i)=>({x,i})).filter(o=>(o.x[0]+" "+o.x[1]).toLowerCase().includes(search));if(!filtered.some(o=>o.i===lesson)&&filtered.length)lesson=filtered[0].i;document.getElementById("lessonList").innerHTML=filtered.map(o=>'<button class="'+(o.i===lesson?'active':'')+'" onclick="selectLesson('+o.i+')">'+(o.i+1)+'. '+o.x[0]+'</button>').join("")||'<p>No matching topic. Try another search.</p>';if(!filtered.length){document.getElementById("lessonBody").innerHTML="";return;}let x=lessons[lang][lesson],done=!!state.done[lang+"-"+lesson],runnable=["Java","Python"].includes(lang);document.getElementById("lessonBody").innerHTML='<span class="pill">LESSON '+(lesson+1)+' / '+lessons[lang].length+'</span><h2>'+x[0]+'</h2><p>'+x[1]+'</p><h3>Example</h3><textarea id="code" aria-label="Example code">'+escapeHtml(x[2])+'</textarea><p class="muted">'+(runnable?'Edit this example and run it online.':'Study or copy this example. An online runner is not enabled for this subject yet.')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+(runnable?'<button class="btn primary" onclick="runCode()">▶ Run code</button><button class="btn" onclick="resetCode()">Reset</button>':'')+'<button class="btn" onclick="copyCode()">Copy example</button><button class="btn" onclick="markDone()">'+(done?'✓ Completed':'Mark lesson complete')+'</button></div>'+(runnable?'<h3>Output</h3><div class="output" id="output">Your program output will appear here.</div>':'')+'<p class="muted">'+x[3]+'</p><p><b>Learning path:</b> Complete each topic in order, then practise with your own examples.</p>';}
+function renderLessons(){
+ const search=(document.getElementById("courseSearch")?.value||"").toLowerCase();
+ const names=Object.keys(lessons),sel=document.getElementById("language");
+ if(sel.options.length!==names.length)sel.innerHTML=names.map(n=>'<option value="'+n+'">'+n+'</option>').join("");
+ if(!lessons[lang])lang="Java";sel.value=lang;
+ const all=lessons[lang].map((x,i)=>({x,i}));
+ const filtered=all.filter(o=>(o.x[0]+" "+o.x[1]).toLowerCase().includes(search));
+ if(!filtered.some(o=>o.i===lesson)&&filtered.length)lesson=filtered[0].i;
+ const groups={"START HERE":[],"BEGINNER":[],"INTERMEDIATE":[],"ADVANCED":[]};
+ filtered.forEach(o=>{const t=o.x[0].toUpperCase();const g=t.includes("ADVANCED")?"ADVANCED":t.includes("INTERMEDIATE")?"INTERMEDIATE":t.includes("BEGINNER")||o.i<6?"BEGINNER":"START HERE";groups[g].push(o);});
+ document.getElementById("topicSidebar").innerHTML='<div class="sidebar-head"><strong>'+lang.toUpperCase()+' TUTORIAL</strong><small>Choose a chapter and learn step by step</small></div>'+
+ Object.entries(groups).filter(([g,a])=>a.length).map(([g,a],idx)=>'<details class="topic-group" '+(idx===0?'open':'')+'><summary>'+g+' <span style="color:#9299ae;font-weight:500">('+a.length+')</span></summary><div class="topic-items">'+a.map(o=>'<button class="topic-item '+(o.i===lesson?'active':'')+'" onclick="selectLesson('+o.i+')">'+(o.i+1)+'. '+o.x[0].replace(/^(Beginner|Intermediate|Advanced) • /,'')+'</button>').join("")+'</div></details>').join("");
+ if(!filtered.length){document.getElementById("lessonBody").innerHTML='<div class="lesson-section"><h2>No matching topic</h2><p>Try another search word or clear the search box to see all chapters.</p></div>';return;}
+ const x=lessons[lang][lesson],done=!!state.done[lang+"-"+lesson],runnable=["Java","Python"].includes(lang);
+ const cleanTitle=x[0].replace(/^(Beginner|Intermediate|Advanced) • /,'');
+ const level=x[0].split(" • ")[0];
+ const codeHtml='<textarea id="code" aria-label="Example code">'+escapeHtml(x[2])+'</textarea>';
+ document.getElementById("lessonBody").innerHTML=
+ '<div class="lesson-topline"><span class="pill">'+level.toUpperCase()+' • LESSON '+(lesson+1)+' OF '+lessons[lang].length+'</span><div class="lesson-nav"><button class="btn" onclick="changeLesson(-1)" '+(lesson===0?'disabled':'')+'>← Previous</button><button class="btn primary" onclick="changeLesson(1)" '+(lesson===lessons[lang].length-1?'disabled':'')+'>Next →</button></div></div>'+
+ '<div class="lesson-section"><h2>'+cleanTitle+'</h2><p>'+x[1]+'</p><div class="lesson-visual"><span class="visual-icon">'+(lang==="HTML & CSS"?"🧱":lang==="Java"?"☕":lang==="Python"?"🐍":lang==="DBMS"||lang==="SQL"?"🗃️":lang==="Machine Learning"||lang==="Artificial Intelligence"?"🧠":"💡")+'</span><p><b>Think like a beginner:</b> First understand the purpose of this concept. Then connect it to the example, study each instruction, and finally try changing the example yourself.</p></div></div>'+
+ '<div class="lesson-section"><h3>1. Understand the idea</h3><p>'+x[1]+'</p><div class="concept-callout"><b>Key idea:</b> '+x[3]+'</div></div>'+
+ '<div class="lesson-section"><h3>2. Example — learn by reading</h3><p>Read the example slowly. Identify the important words, symbols, and values. Do not try to memorise the whole program before you understand what each part does.</p>'+codeHtml+'<p class="muted">'+(runnable?'Change a value or a line, then run the program to observe what changes.':'Study or copy this example. An online runner is not enabled for this subject yet.')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+(runnable?'<button class="btn primary" onclick="runCode()">▶ Run code</button><button class="btn" onclick="resetCode()">Reset example</button>':'')+'<button class="btn" onclick="copyCode()">Copy example</button></div>'+(runnable?'<h3 style="margin-top:18px">Program output</h3><div class="output" id="output">Run your program to see its output here.</div>':'')+'</div>'+
+ '<div class="lesson-section"><h3>3. Remember these points</h3><ul class="learning-steps"><li>'+x[3]+'</li><li>Understand what problem this concept solves before moving to the next chapter.</li><li>Practise by changing the example and predicting the result before you run it.</li></ul></div>'+
+ '<div class="lesson-section"><h3>4. Check your understanding</h3><p>Without looking at the example, explain this concept in your own words. Then write one small example of your own and explain what each important line does.</p><div class="concept-callout"><b>College learning tip:</b> For written exams, prepare the definition, purpose, working or steps, a suitable example, and important advantages or limitations where relevant.</div><button class="btn primary" onclick="markDone()">'+(done?'✓ Lesson completed':'Mark lesson complete')+'</button></div>'+
+ '<div class="lesson-footer-nav"><button class="btn" onclick="changeLesson(-1)" '+(lesson===0?'disabled':'')+'>← Previous chapter</button><button class="btn primary" onclick="changeLesson(1)" '+(lesson===lessons[lang].length-1?'disabled':'')+'>Continue to next chapter →</button></div>';
+}
+function changeLesson(step){const next=lesson+step;if(next>=0&&next<lessons[lang].length){lesson=next;renderLessons();document.getElementById("lessonBody").scrollIntoView({behavior:"smooth",block:"start"});}}
 function selectLesson(i){lesson=i;renderLessons();}
 function escapeHtml(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");}
 function resetCode(){renderLessons();}
