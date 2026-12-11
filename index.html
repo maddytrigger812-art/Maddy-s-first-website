@@ -310,7 +310,7 @@ let lang="Java",lesson=0,qIndex=0,chosen=-1,locked=false,last=Date.now();
 function save(){localStorage.setItem("studentCodingData",JSON.stringify(state));}
 function show(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="progress")renderProgress();if(id==="quiz")startQuiz();}
 function toggleDrawer(force){const d=document.getElementById("topicDrawer"),s=document.getElementById("drawerScrim");const open=typeof force==="boolean"?force:!d.classList.contains("open");d.classList.toggle("open",open);s.classList.toggle("show",open);}
-function renderSubjects(){const names=Object.keys(lessons);document.getElementById("subjectStrip").innerHTML=names.map(n=>'<button class="'+(n===lang?'active':'')+'" onclick="openLang('+JSON.stringify(n)+')">'+n+'</button>').join("");}
+function renderSubjects(){const names=Object.keys(lessons);document.getElementById("subjectStrip").innerHTML=names.map(n=>'<button class="'+(n===lang?'active':'')+'" onclick="openLang(\'"+n+"\')">'+n+'</button>').join("");}
 function openLang(l){lang=l;lesson=0;renderSubjects();renderLessons();show("learn");window.scrollTo({top:0,behavior:"smooth"});}
 function setLang(l){lang=l;lesson=0;renderSubjects();renderLessons();}
 function renderLessons(){
